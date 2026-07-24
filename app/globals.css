@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core palette — low arousal, non-stimulating */
+  --bg: #F5F7FA;
+  --bg-warm: #F7F0E8;
+  --surface: #FFFFFF;
+  --border: #DDE4ED;
+  --border-warm: #E8DDD4;
+
+  /* Text — deep navy, never pure black */
+  --text: #2C3E50;
+  --text-muted: #6B7A8D;
+
+  /* Soft blue — trust, peace, security */
+  --blue: #4A7FA5;
+  --blue-light: #EBF3FA;
+  --blue-mid: #C5DDF0;
+
+  /* Muted green — healing, balance */
+  --green: #6A9E7F;
+  --green-light: #EBF4EF;
+
+  /* Warm neutral */
+  --peach: #F5E6D8;
+  --peach-dark: #D4A57A;
+
+  /* Pastel yellow — ONLY for primary journal CTA */
+  --yellow: #F5C842;
+  --yellow-light: #FEF8E1;
+
+  /* Crisis ONLY — red nowhere else */
+  --crisis: #C0392B;
+  --crisis-light: #FDECEA;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.card-warm {
+  background: var(--bg-warm);
+  border: 1px solid var(--border-warm);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  display: inline-block;
+  text-decoration: none;
+}
+.btn-primary:hover { opacity: 0.88; }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-journal {
+  background: var(--yellow);
+  color: var(--text);
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  display: inline-block;
+  text-decoration: none;
+}
+.btn-journal:hover { opacity: 0.88; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+
+.input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+.input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-light);
+}
+
+.label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.375rem;
+  letter-spacing: 0.01em;
+}
+
+.reflection {
+  border-left: 3px solid var(--blue-mid);
+  background: var(--blue-light);
+  border-radius: 0 8px 8px 0;
+  padding: 0.875rem 1rem;
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--green-light);
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid #C5DEC9;
+}
+
+.crisis-box {
+  background: var(--crisis-light);
+  border: 1px solid #F5C6C3;
+  border-left: 4px solid var(--crisis);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  color: var(--text);
+}
+
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.page-wide {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.breadcrumb {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+}
+.breadcrumb:hover { color: var(--blue); }
+
+.error-msg {
+  color: #8B4513;
+  font-size: 0.875rem;
+  background: #FEF3E6;
+  border: 1px solid #F5CCAA;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--blue);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.375rem;
+}

@@ -1,0 +1,136 @@
+// Reframe — Prisma schema
+// PostgreSQL + NextAuth-compatible auth tables + CBT journaling core
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- Auth (NextAuth.js) ----------
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String?   @map("password_hash")
+  name          String?
+  emailVerified DateTime? @map("email_verified")
+  image         String?
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  accounts     Account[]
+  sessions     Session[]
+  assessments  Assessment[]
+  entries      JournalEntry[]
+  crisisEvents CrisisEvent[]
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(uuid())
+  userId            String  @map("user_id")
+  type              String
+  provider          String
+  providerAccountId String  @map("provider_account_id")
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  sessionToken String   @unique @map("session_token")
+  userId       String   @map("user_id")
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+// ---------- Onboarding assessment ----------
+
+model Assessment {
+  id             String   @id @default(uuid())
+  userId         String   @map("user_id")
+  responses      Json
+  baselineScores Json     @map("baseline_scores")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("assessments")
+}
+
+// ---------- Reference data: the 10 CBT cognitive distortions ----------
+
+model Distortion {
+  id          String @id @default(uuid())
+  name        String @unique
+  description String @db.Text
+  example     String @db.Text
+
+  entries EntryDistortion[]
+
+  @@map("distortions")
+}
+
+// ---------- Journaling core ----------
+
+model JournalEntry {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  content    String   @db.Text
+  moodRating Int?     @map("mood_rating")
+  aiResponse String?  @db.Text @map("ai_response")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  distortions EntryDistortion[]
+  crisisEvent CrisisEvent?
+
+  @@index([userId, createdAt])
+  @@map("journal_entries")
+}
+
+model EntryDistortion {
+  entryId      String @map("entry_id")
+  distortionId String @map("distortion_id")
+  confidence   Float
+
+  entry      JournalEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  distortion Distortion   @relation(fields: [distortionId], references: [id], onDelete: Cascade)
+
+  @@id([entryId, distortionId])
+  @@map("entry_distortions")
+}
+
+// ---------- Safety layer ----------
+
+model CrisisEvent {
+  id            String   @id @default(uuid())
+  userId        String   @map("user_id")
+  entryId       String?  @unique @map("entry_id")
+  triggeredAt   DateTime @default(now()) @map("triggered_at")
+  resourceShown Boolean  @default(false) @map("resource_shown")
+
+  user  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  entry JournalEntry? @relation(fields: [entryId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@map("crisis_events")
+}
