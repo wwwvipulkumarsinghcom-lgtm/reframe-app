@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Force all routes to be dynamic — prevents static analysis errors on build
+  // and ensures session/database calls always run server-side at request time
+  experimental: {
+    serverComponentsExternalPackages: ["@prisma/client", "bcryptjs"],
+  },
   async headers() {
     return [
       {

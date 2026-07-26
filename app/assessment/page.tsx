@@ -28,6 +28,8 @@ const STATEMENTS: Record<string, string> = {
     "I tend to blame myself for things that weren't fully within my control.",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function AssessmentPage() {
   const session = await getServerSession(authOptions);
   if (!session?.user) redirect("/login");

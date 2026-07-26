@@ -4,6 +4,8 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { JournalForm } from "./journal-form";
 
+export const dynamic = "force-dynamic";
+
 export default async function JournalPage() {
   const session = await getServerSession(authOptions);
   if (!session?.user) redirect("/login");

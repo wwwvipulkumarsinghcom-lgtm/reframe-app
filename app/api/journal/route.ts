@@ -7,6 +7,8 @@ import { callGemini } from "@/lib/gemini";
 import { containsCrisisLanguage, CRISIS_MESSAGE } from "@/lib/crisis-detection";
 import { sanitizeText } from "@/lib/sanitize";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);

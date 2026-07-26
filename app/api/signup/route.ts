@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { rateLimit } from "@/lib/rate-limit";
 import { sanitizeEmail, sanitizeText } from "@/lib/sanitize";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(req: NextRequest) {
   try {
     // Rate limit: 5 signup attempts per minute per IP
