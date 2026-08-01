@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sai ❤️</title>
+    <!-- Upgraded Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff3366;
+            --secondary: #ff99ac;
+            --text-dark: #2b2b2b;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Animated Gradient Background */
+            background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #ffc3a0, #ffafbd);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Hearts Effect */
+        .heart-bg {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            transform: rotate(45deg);
+            animation: floatUp 4s linear infinite;
+            z-index: 0;
+        }
+        .heart-bg::before, .heart-bg::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+        }
+        .heart-bg::before { top: -10px; left: 0; }
+        .heart-bg::after { top: 0; left: -10px; }
+
+        @keyframes floatUp {
+            0% { transform: rotate(45deg) translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: rotate(45deg) translateY(-20vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Container styling */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 90%;
+            max-width: 550px;
+            text-align: center;
+            z-index: 10;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .screen.active { display: flex; }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1, h2 {
+            font-family: 'Caveat', cursive;
+            color: var(--primary);
+            font-size: 3.5rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        p { font-size: 1.1rem; line-height: 1.6; font-weight: 400; }
+
+        /* Screen 1: Glassmorphism Gift */
+        .gift-wrapper {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 50%;
+            box-shadow: 0 8px 32px rgba(255, 51, 102, 0.2);
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        .gift-wrapper:hover { transform: scale(1.05); box-shadow: 0 8px 32px rgba(255, 51, 102, 0.4); }
+        .gift-icon { font-size: 80px; animation: gentleBounce 2s infinite ease-in-out; }
+        
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, var(--primary), #ff6b8b);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            box-shadow: 0 10px 20px rgba(255, 51, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(255, 51, 102, 0.5); }
+        
+        .btn-group { display: flex; gap: 20px; margin-top: 20px; position: relative; }
+        #no-btn { background: #cbd5e1; box-shadow: 0 10px 20px rgba(148, 163, 184, 0.3); color: #475569; position: relative; }
+
+        /* Quiz UI */
+        .quiz-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            background: #fff;
+            border: 2px solid #ffe4e8;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            text-align: left;
+            padding-left: 20px;
+        }
+        .quiz-option:hover { border-color: var(--primary); background: #fff0f3; transform: translateX(5px); }
+        .quiz-option.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .quiz-option.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+        /* Memories & Letter */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .polaroid {
+            background: white;
+            padding: 10px 10px 25px 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            transform: rotate(-5deg);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 4px;
+        }
+        .polaroid:nth-child(2) { transform: rotate(7deg) translateY(10px); }
+        .polaroid:nth-child(3) { transform: rotate(-3deg) translateY(-5px); }
+        .polaroid:nth-child(4) { transform: rotate(4deg) translateY(5px); }
+        .polaroid:nth-child(5) { transform: rotate(-6deg) translateY(12px); }
+        .polaroid:hover { transform: scale(1.1) rotate(0deg); z-index: 10; box-shadow: 0 25px 40px rgba(0,0,0,0.2); }
+        .polaroid img { width: 120px; height: 120px; object-fit: cover; border-radius: 2px; }
+        
+        .letter {
+            background: #fffdf8; /* Old paper color */
+            background-image: radial-gradient(#ffe4e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: left;
+            position: relative;
+            border-left: 4px solid var(--primary);
+        }
+        .letter p { font-family: 'Caveat', cursive; font-size: 1.8rem; line-height: 1.4; color: #3d3d3d; }
+        .signature { font-family: 'Caveat', cursive; font-size: 2.5rem; color: var(--primary); text-align: right; margin-top: 30px; font-weight: bold;}
+    </style>
+</head>
+<body>
+
+    <!-- Local Audio Player -->
+    <audio id="bg-music" src="sahiba.mp3" loop></audio>
+
+    <!-- Background Hearts -->
+    <div id="heart-container"></div>
+
+    <!-- SCREEN 1: THE GIFT BOX -->
+    <div id="screen-1" class="screen active">
+        <div class="gift-wrapper" onclick="startExperience()">
+            <div class="gift-icon">🎁</div>
+        </div>
+        <h2>For You, Sai...</h2>
+        <p style="color: #666; font-style: italic;">(Make sure your volume is on, then tap the box)</p>
+    </div>
+
+    <!-- SCREEN 2: THE QUESTION -->
+    <div id="screen-2" class="screen">
+        <img src="https://media.tenor.com/ef3oW7lM7wAAAAAi/mocha-bear.gif" alt="Cute Bear" width="220" style="border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
+        <h2>Happy Girlfriend Day, Sai! ❤️</h2>
+        <p>I made something special for you. Ready to see it?</p>
+        <div class="btn-group">
+            <button class="btn" onclick="nextScreen(3)">Yes, show me! ✨</button>
+            <button class="btn" id="no-btn">No</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: THE QUIZ -->
+    <div id="screen-3" class="screen">
+        <h2>Security Check 🔒</h2>
+        <p>Before I let you in, I need to make sure it's really you...</p>
+        <div class="quiz-card" id="quiz-container">
+            <!-- Quiz content generated by JS -->
+        </div>
+    </div>
+
+    <!-- SCREEN 4: MEMORIES & LETTER -->
+    <div id="screen-4" class="screen">
+        <h2>Our Beautiful Journey</h2>
+        
+        <div class="gallery">
+            <div class="polaroid"><img src="1000092743.jpg" alt="Sai"></div>
+            <div class="polaroid"><img src="1000092744.jpg" alt="Sai"></div>
+            <div class="polaroid"><img src="1000092745.jpg" alt="Sai"></div>
+            <div class="polaroid"><img src="1000092746.jpg" alt="Sai"></div>
+            <div class="polaroid"><img src="1000092747.jpg" alt="Sai"></div>
+        </div>
+
+        <div class="letter">
+            <p>My Love,</p>
+            <p>I miss you every single day, at every moment when you are not by my side. Even though the distance keeps us apart right now, you are always in my thoughts and in my heart.</p>
+            <p>I love you more than words can say. My biggest dream is the day we don't have to say goodbye anymore. I want to live with you, share a home with you, and spend my whole life by your side.</p>
+            <p>You are my future, and I cannot wait to live it with you.</p>
+            <div class="signature">Yours,<br>Vipul</div>
+        </div>
+    </div>
+
+    <script>
+        // --- BACKGROUND HEARTS GENERATOR ---
+        function createHearts() {
+            const container = document.getElementById('heart-container');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's'; 
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000); 
+            }, 800); 
+        }
+        createHearts();
+
+        // --- SCREEN NAVIGATION & MUSIC ---
+        function startExperience() {
+            document.getElementById('bg-music').play();
+            nextScreen(2);
+        }
+
+        function nextScreen(screenNumber) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(`screen-${screenNumber}`).classList.add('active');
+        }
+
+        // --- RUNAWAY 'NO' BUTTON ---
+        const noBtn = document.getElementById('no-btn');
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${Math.max(10, x)}px`;
+            noBtn.style.top = `${Math.max(10, y)}px`;
+            noBtn.innerText = "Nice try 😉";
+        }
+
+        // --- QUIZ LOGIC ---
+        const quizData = [
+            { 
+                question: "Who said 'I love you' first?", 
+                options: ["You did (Sai)", "I did (Vipul)", "We said it at the same time", "No one has yet"], 
+                correctAnswer: 1 
+            },
+            { 
+                question: "What was the date when we started talking?", 
+                options: ["14 Feb 2026", "24 Feb 2026", "10 March 2026", "24 Jan 2026"], 
+                correctAnswer: 1 
+            },
+            { 
+                question: "Who is your favourite person?", 
+                options: ["Your best friend", "Shah Rukh Khan", "Me (Obviously)", "Batman"], 
+                correctAnswer: 2 
+            },
+            { 
+                question: "What is the time of day you miss me the most?", 
+                options: ["In the morning", "At night", "In the afternoon", "All day long"], 
+                correctAnswer: 3 
+            },
+            { 
+                question: "What is the very first thing you want to do to me when we finally see each other?", 
+                options: ["Fight with me", "Give me a big hug", "Take a selfie", "Go to sleep"], 
+                correctAnswer: 1 
+            },
+            { 
+                question: "If you could send me one item of your clothing to sleep with, what would it be?", 
+                options: ["A t-shirt", "A hoodie", "A Handkerchief", "A scarf"], 
+                correctAnswer: 2 
+            }
+        ];
+
+        let currentQuestion = 0;
+        const quizContainer = document.getElementById('quiz-container');
+
+        function loadQuestion() {
+            if (currentQuestion >= quizData.length) {
+                nextScreen(4); 
+                return;
+            }
+            const q = quizData[currentQuestion];
+            let html = `<h3 style="margin-bottom: 20px;">${q.question}</h3>`;
+            q.options.forEach((option, index) => {
+                html += `<button class="quiz-option" onclick="checkAnswer(${index}, ${q.correctAnswer}, this)">${option}</button>`;
+            });
+            quizContainer.innerHTML = html;
+        }
+
+        function checkAnswer(selectedIndex, correctIndex, buttonElement) {
+            const buttons = quizContainer.querySelectorAll('.quiz-option');
+            buttons.forEach(btn => btn.style.pointerEvents = 'none'); 
+
+            if (selectedIndex === correctIndex) {
+                buttonElement.classList.add('correct');
+                setTimeout(() => { currentQuestion++; loadQuestion(); }, 1200);
+            } else {
+                buttonElement.classList.add('wrong');
+                buttons[correctIndex].classList.add('correct'); 
+                setTimeout(() => { currentQuestion++; loadQuestion(); }, 2000);
+            }
+        }
+        loadQuestion();
+    </script>
+</body>
+</html>
