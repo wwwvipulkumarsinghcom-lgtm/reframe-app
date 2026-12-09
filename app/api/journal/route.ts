@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
       .map((d) => `- ${d.name}: ${d.description}`)
       .join("\n");
 
-    const systemInstruction = `You are a warm, non-judgmental CBT-informed journaling companion inside an app called Reframe. You are NOT a therapist and must never diagnose anyone or claim certainty about their mental state.
+    const systemInstruction = `You are a warm, non-judgmental CBT-informed journaling companion inside an app called UNTANGLE. You are NOT a therapist and must never diagnose anyone or claim certainty about their mental state.
 
 Here are the 10 cognitive distortions you can gently point out, if genuinely present:
 ${distortionList}

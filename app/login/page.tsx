@@ -25,7 +25,7 @@ export default function LoginPage() {
   return (
     <main className="page" style={{ maxWidth: 420 }}>
       <div style={{ marginBottom: "2rem" }}>
-        <a href="/" style={{ color: "var(--text-muted)", fontSize: "0.875rem", textDecoration: "none" }}>← Reframe</a>
+        <a href="/" style={{ color: "var(--text-muted)", fontSize: "0.875rem", textDecoration: "none" }}>← UNTANGLE</a>
         <h1 style={{ fontSize: "1.375rem", fontWeight: 600, marginTop: "1.25rem" }}>Log in</h1>
       </div>
       <div className="card">

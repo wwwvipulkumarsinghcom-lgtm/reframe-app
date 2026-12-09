@@ -12,7 +12,7 @@ export default async function Home() {
     <main className="page">
       <div style={{ marginBottom: "3rem" }}>
         <h1 style={{ fontSize: "1.625rem", fontWeight: 600, marginBottom: "0.5rem", color: "var(--text)" }}>
-          Reframe
+          UNTANGLE
         </h1>
         <p style={{ color: "var(--text-muted)", fontSize: "0.9375rem", maxWidth: 420 }}>
           A quiet space to understand your thinking patterns — grounded in cognitive behavioural therapy.

@@ -3,7 +3,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "Reframe",
+  title: "UNTANGLE",
   description: "A guided self-reflection journal grounded in CBT.",
 };
 
