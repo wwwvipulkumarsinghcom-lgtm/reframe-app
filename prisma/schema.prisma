@@ -1,4 +1,4 @@
-// Reframe — Prisma schema
+// UNTANGLE — Prisma schema
 // PostgreSQL + NextAuth-compatible auth tables + CBT journaling core
 
 generator client {

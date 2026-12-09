@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: reframe
+    name: UNTANGLE
     runtime: node
     plan: free
     buildCommand: npm install && npx prisma generate && npm run build

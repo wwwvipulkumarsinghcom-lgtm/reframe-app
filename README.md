@@ -1,4 +1,4 @@
-# Reframe
+# UNTANGLE
 
 A guided self-reflection journal grounded in CBT (cognitive distortion patterns),
 with an AI journaling companion. This is milestone 1: project scaffold + database.
@@ -61,7 +61,7 @@ with an AI journaling companion. This is milestone 1: project scaffold + databas
 ## Project structure
 
 ```
-reframe/
+UNTANGLE/
 ├── app/                  # Next.js App Router pages
 │   ├── layout.tsx
 │   ├── page.tsx
